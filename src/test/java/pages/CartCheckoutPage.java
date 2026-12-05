@@ -19,8 +19,8 @@ public class CartCheckoutPage extends BasePage {
     }
 
     public boolean isProductDisplayedInCart(String productName) {
-        By itemLocator = By.xpath("//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '"
-                + productName.toLowerCase() + "')]");
+        String lowerName = productName.toLowerCase();
+        By itemLocator = By.xpath("//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerName + "')]");
         return isDisplayed(itemLocator);
     }
 
@@ -59,4 +59,20 @@ public class CartCheckoutPage extends BasePage {
     public boolean isOrderConfirmationDisplayed() {
         return isDisplayed(orderConfirmationMessage) || getCurrentUrl().contains("/order") || getCurrentUrl().contains("/confirmation");
     }
+    
+    public boolean isPlaceOrderButtonDisplayed() {
+        return isDisplayed(placeOrderButton);
+    }
+
+
+    public boolean areCouponControlsDisplayed() {
+        return isDisplayed(couponInput) && isDisplayed(applyCouponButton);
+    }
+
+    public void clickProductTitleInCart(String productName) {
+        By productLink = By.xpath("//a[contains(@href,'/catalog/product') and contains(normalize-space(.), '" + productName + "')]");
+        click(productLink, "Cart Product Title Link: " + productName);
+    }
+
+    
 }

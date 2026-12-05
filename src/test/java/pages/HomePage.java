@@ -20,7 +20,12 @@ public class HomePage extends BasePage {
 
     // Coupon Banner on Home Page
     private final By couponPromoSection = By.xpath("//*[contains(translate(., '20% OFF', '20% off'), '20% off') or contains(translate(., 'COUPON', 'coupon'), 'coupon')]");
-
+    
+    //Featured product image
+    private final By featuredProductImages = By.cssSelector("img[src*='/productcatalog/products/']");
+    
+    //View all products button
+    private final By secondaryViewAllProductsBtn = By.xpath("(//a[contains(@href,'/catalog') and contains(translate(., 'VIEW ALL PRODUCTS', 'view all products'), 'view all products')])[2]");
     public HomePage(WebDriver driver) {
         super(driver);
     }
@@ -37,12 +42,35 @@ public class HomePage extends BasePage {
         scrollToElement(firstFeaturedProduct);
         return isDisplayed(featuredProductLinks);
     }
+    
+    //Verify Featured Product Card Image Rendering
+    public boolean areAllFeaturedProductImagesLoaded() {
+        scrollToElement(firstFeaturedProduct);
+        java.util.List<org.openqa.selenium.WebElement> images = driver.findElements(featuredProductImages);
+        if (images.isEmpty()) {
+            return false;
+        }
+        org.openqa.selenium.JavascriptExecutor js = (org.openqa.selenium.JavascriptExecutor) driver;
+        for (org.openqa.selenium.WebElement img : images) {
+            Long naturalWidth = (Long) js.executeScript("return arguments[0].naturalWidth;", img);
+            if (naturalWidth == null || naturalWidth <= 0) {
+                return false;
+            }
+        }
+        return true;
+    }//If an image fails to load or has a broken src URL, the browser sets its naturalWidth to 0.
+    //Checking naturalWidth > 0 for every featured product thumbnail verifies real image rendering—
+    //not just that the <img> tag exists in the HTML.
 
     public void clickFirstFeaturedProduct() {
         scrollToElement(firstFeaturedProduct);
         click(firstFeaturedProduct, "First Featured Product on Home Page");
     }
 
+    public void clickSecondaryViewAllProducts() {
+        scrollToElement(secondaryViewAllProductsBtn);
+        click(secondaryViewAllProductsBtn, "Secondary View All Products Button");
+    }
     public boolean areHomeBlogPreviewsDisplayed() {
         scrollToElement(firstHomeBlogPost);
         return isDisplayed(homeBlogPostLinks);

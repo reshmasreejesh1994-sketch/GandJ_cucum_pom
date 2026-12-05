@@ -68,4 +68,22 @@ public class CartCheckoutSteps {
         Assert.assertTrue("Expected shopping cart to be empty",
                 cartCheckoutPage.isCartEmpty());
     }
+    
+    @Then("the Place Order button should not be displayed")
+    public void verifyPlaceOrderNotDisplayed() {
+        Assert.assertFalse("Expected Place Order button to be hidden on an empty cart",
+                cartCheckoutPage.isPlaceOrderButtonDisplayed());
+    }
+
+    @Then("the coupon input and Apply button should be displayed")
+    public void verifyCouponControlsDisplayed() {
+        Assert.assertTrue("Coupon input or Apply button is missing on Cart page",
+                cartCheckoutPage.areCouponControlsDisplayed());
+    }
+
+    @When("the user clicks the product link {string} in the cart")
+    public void clickProductLinkInCart(String productName) {
+        cartCheckoutPage.clickProductTitleInCart(productName);
+    }
+
 }

@@ -13,7 +13,8 @@ public class AccountPage extends BasePage {
     private final By accountHeading = By.xpath("//*[contains(translate(., 'MY ACCOUNT', 'my account'), 'my account') or contains(text(),'carlos')]");
     private final By loginErrorMessage = By.xpath("//*[contains(translate(., 'INVALID', 'invalid'), 'invalid') or contains(translate(., 'INCORRECT', 'incorrect'), 'incorrect') or contains(@class,'is-warning') or contains(@class,'error')]");
     private final By logoutLink = By.xpath("//a[contains(@href,'/logout') or contains(translate(., 'LOG OUT', 'log out'), 'log out')]");
-
+    private final By orderHistoryItems = By.xpath("//a[contains(@href,'/order')]");
+    
     public AccountPage(WebDriver driver) {
         super(driver);
     }
@@ -101,6 +102,45 @@ public class AccountPage extends BasePage {
     public void clickOurPromiseLink() {
         scrollToElement(ourPromiseLink);
         click(ourPromiseLink, "Our Promise Link on My Account Page");
+    }
+    
+    public boolean isPasswordFieldMasked() {
+        String typeAttr = wait.until(
+                org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(passwordInput))
+                .getAttribute("type");
+        return "password".equalsIgnoreCase(typeAttr);
+    }
+
+    public void loginWithEnterKey(String username, String password) {
+        enterText(usernameInput, username, "Username Input");
+        driver.findElement(usernameInput).sendKeys(org.openqa.selenium.Keys.ENTER);
+        enterText(passwordInput, password, "Password Input");
+        driver.findElement(passwordInput).sendKeys(org.openqa.selenium.Keys.ENTER);
+    }
+
+    public void submitEmptyPasswordForUser(String username) {
+        enterText(usernameInput, username, "Username Input");
+        click(submitButton, "Continue Button");
+        wait.until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(passwordInput));
+        click(submitButton, "Submit Empty Password Button");
+    }
+
+    public boolean isPasswordValidationTriggered() {
+        String msg = wait.until(
+                org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(passwordInput))
+                .getAttribute("validationMessage");
+        return msg != null && !msg.isEmpty();
+    }
+
+    
+
+    public void refreshPage() {
+        driver.navigate().refresh();
+        System.out.println("Refreshed current browser page");
+    }
+    public boolean isDeliveredOrderStatusDisplayed() {
+        scrollToElement(orderHistoryItems);
+        return isDisplayed(orderHistoryItems);
     }
 
 }

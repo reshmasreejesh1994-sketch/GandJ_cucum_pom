@@ -103,6 +103,39 @@ public class AccountPageSteps {
     public void clickOurPromiseLink() {
         accountPage.clickOurPromiseLink();
     }
+////////////////////////////////
+    @Then("the password input field should be masked")
+    public void verifyPasswordFieldMasked() {
+        Assert.assertTrue("Password field does not have type='password'",
+                accountPage.isPasswordFieldMasked());
+    }
+
+    @When("the user logs in with username {string} and password {string} using Enter key")
+    public void loginWithEnterKey(String username, String password) {
+        accountPage.loginWithEnterKey(username, password);
+    }
+
+    @When("the user submits empty password for username {string}")
+    public void submitEmptyPassword(String username) {
+        accountPage.submitEmptyPasswordForUser(username);
+    }
+
+    @Then("the password required field validation should trigger")
+    public void verifyPasswordValidation() {
+        Assert.assertTrue("Expected password required validation message",
+                accountPage.isPasswordValidationTriggered());
+    }
+
+    @Then("the order history should display Delivered status")
+    public void verifyDeliveredStatusDisplayed() {
+        Assert.assertTrue("Delivered status label not found in order history",
+                accountPage.isDeliveredOrderStatusDisplayed());
+    }
+
+    @When("the user refreshes the browser page")
+    public void refreshBrowserPage() {
+        accountPage.refreshPage();
+    }
 
 
 }

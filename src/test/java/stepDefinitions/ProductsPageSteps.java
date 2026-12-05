@@ -96,6 +96,19 @@ public class ProductsPageSteps {
     public void clickReturnToList() {
         productDetailsPage.clickReturnToList();
     }
+    @Then("the product details image should load properly")
+    public void verifyProductDetailsImageLoaded() {
+        Assert.assertTrue("Product details image failed to load (naturalWidth = 0)",
+                productDetailsPage.isProductImageLoaded());
+    }
+
+    @When("the user selects the maximum available quantity")
+    public void selectMaximumAvailableQuantity() {
+        String maxQty = productDetailsPage.selectMaxAvailableQuantity();
+        Assert.assertEquals("Dropdown did not reflect the maximum quantity",
+                maxQty, productDetailsPage.getSelectedQuantity());
+    }
+
     
     @Then("the store location dropdown and Check Stock button should be displayed")
     public void verifyStockControlsDisplayed() {

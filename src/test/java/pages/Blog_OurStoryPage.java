@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
-public class BlogPage extends BasePage {
+public class Blog_OurStoryPage extends BasePage {
 
     // Blog Listing Page Locators
     private final By blogSearchInput = By.cssSelector("input[name='search'], input[type='search'], input[placeholder*='Search']");
@@ -26,7 +26,7 @@ public class BlogPage extends BasePage {
     private final By ourStoryHeading = By.xpath("//h1 | //h2");
     private final By ourStoryParagraphs = By.xpath("//p");
 
-    public BlogPage(WebDriver driver) {
+    public Blog_OurStoryPage(WebDriver driver) {
         super(driver);
     }
 
@@ -48,6 +48,27 @@ public class BlogPage extends BasePage {
             driver.findElement(blogSearchInput).sendKeys(Keys.ENTER);
         }
     }
+    
+    public boolean areAllBlogImagesLoaded() {
+        java.util.List<WebElement> images = driver.findElements(articleImage);
+        if (images.isEmpty()) {
+            return false;
+        }
+        org.openqa.selenium.JavascriptExecutor js = (org.openqa.selenium.JavascriptExecutor) driver;
+        for (WebElement img : images) {
+            Long width = (Long) js.executeScript("return arguments[0].naturalWidth;", img);
+            if (width == null || width <= 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void searchBlogWithEnterKey(String keyword) {
+        enterText(blogSearchInput, keyword, "Blog Search Input");
+        driver.findElement(blogSearchInput).sendKeys(Keys.ENTER);
+    }
+
 
     public void openFirstBlogPost() {
         By firstPost = By.xpath("(//a[contains(@href,'/blog/post')])");

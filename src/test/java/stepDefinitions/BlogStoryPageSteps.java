@@ -5,13 +5,13 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
-import pages.BlogPage;
+import pages.Blog_OurStoryPage;
 import pages.CommonPage;
 
 public class BlogStoryPageSteps {
 
     CommonPage commonPage = new CommonPage(Hooks.driver);
-    BlogPage blogPage = new BlogPage(Hooks.driver);
+    Blog_OurStoryPage blogPage = new Blog_OurStoryPage(Hooks.driver);
 
     @Given("the user navigates to the Blog page")
     public void navigateToBlogPage() {
@@ -72,4 +72,15 @@ public class BlogStoryPageSteps {
         Assert.assertTrue("Our story heading or content is missing",
                 blogPage.isOurStoryContentDisplayed());
     }
+    @Then("all blog images should load properly")
+    public void verifyAllBlogImagesLoaded() {
+        Assert.assertTrue("One or more blog images failed to load (naturalWidth = 0)",
+                blogPage.areAllBlogImagesLoaded());
+    }
+
+    @When("the user searches the blog for {string} using Enter key")
+    public void searchBlogWithEnter(String keyword) {
+        blogPage.searchBlogWithEnterKey(keyword);
+    }
+
 }

@@ -15,7 +15,7 @@ public class CommonPage extends BasePage {
     private final By cartNavLink = By.xpath("//a[contains(@href,'/cart')]");
     private final By accountDropdownTrigger = By.xpath("//header//a[contains(@href,'/login') or contains(@href,'/my-account')]/ancestor::li[1] | //header//li[.//a[contains(@href,'/my-account')]]");
     private final By myAccountNavLink = By.xpath("//a[contains(@href,'/my-account')]");
-
+    private final By cartBadgeCount = By.xpath("//a[contains(@href,'/cart')]");
     // Footer & Newsletter Locators
     private final By footerSection = By.cssSelector("footer, .footer");
     private final By copyrightText = By.xpath("//*[contains(text(),'PortSwigger')]");
@@ -23,6 +23,7 @@ public class CommonPage extends BasePage {
     private final By subscribeTriggerOrButton = By.xpath("//button[contains(translate(., 'SUBSCRIBE', 'subscribe'), 'subscribe')]");
     private final By newsletterEmailInput = By.cssSelector("input[type='email'], input[name='email'], input[placeholder*='email']");
 
+    //constructor and page title method
     public CommonPage(WebDriver driver) {
         super(driver);
     }
@@ -31,6 +32,7 @@ public class CommonPage extends BasePage {
         return driver.getTitle();
     }
 
+    //Header Visibility & Menu Click Routing
     public boolean areAllHeaderLinksVisible() {
         return isDisplayed(logoLink)
                 && isDisplayed(productsNavLink)
@@ -73,6 +75,13 @@ public class CommonPage extends BasePage {
             default:
                 throw new IllegalArgumentException("Unknown header menu: " + menuName);
         }
+    }
+    
+ 
+    // to check initial cart zero 
+    public String getHeaderCartCount() {
+        String text = getText(cartBadgeCount, "Header Cart Badge").trim();
+        return text.replaceAll("[^0-9]", "");
     }
 
     public boolean isFooterDisplayed() {
@@ -117,6 +126,11 @@ public class CommonPage extends BasePage {
 
     public boolean isNewsletterSubscribedSuccessfully() {
         return isDisplayed(newsletterSuccessMsg) || !isNewsletterEmailInvalid();
+    }
+    //Forward navigation
+    public void navigateForward() {
+        driver.navigate().forward();
+        System.out.println("Navigated forward in browser history");
     }
 
 }

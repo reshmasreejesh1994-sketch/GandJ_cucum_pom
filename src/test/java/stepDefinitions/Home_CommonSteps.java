@@ -12,7 +12,8 @@ public class Home_CommonSteps {
 
     CommonPage commonPage = new CommonPage(Hooks.driver);
     HomePage homePage = new HomePage(Hooks.driver);
-
+    
+//Scenario:1:Verify Page Title, Hero Banner, and Header Links
     @Given("the user is on the Gin and Juice Shop home page")
     public void verifyUserOnHomePage() {
         Assert.assertTrue("URL does not match home page",
@@ -37,8 +38,15 @@ public class Home_CommonSteps {
                 homePage.isHeroHeadingDisplayed());
     }
     
+    @Then("the header cart badge count should be {string}")
+    public void verifyHeaderCartBadgeCount(String expectedCount) {
+        Assert.assertEquals("Header cart badge count mismatch",
+                expectedCount, commonPage.getHeaderCartCount());
+    }
+    
 //////////////////////////////////////////////////////////////////
-
+//Scenario 2:Verify all top navigation menu links redirect properly
+   
     @When("the user clicks the {string} header link")
     public void clickHeaderMenuLink(String menuName) {
         commonPage.clickHeaderMenu(menuName);
@@ -49,7 +57,7 @@ public class Home_CommonSteps {
         Assert.assertTrue("Expected URL to contain '" + expectedPath + "' but got: " + homePage.getCurrentUrl(),
                 homePage.getCurrentUrl().contains(expectedPath));
     }
-
+////////////////////////////////////////////////////////////////
     @Then("the user should be on the home page root URL")
     public void verifyHomeRootUrl() {
         String currentUrl = homePage.getCurrentUrl().trim();
@@ -73,7 +81,7 @@ public class Home_CommonSteps {
         commonPage.clickFooterMenu(menuName);
     }
 
-
+//Scenario: 4. Verify Hero CTA button navigates to Products catalog
     @When("the user clicks the View All Products button")
     public void clickViewAllProducts() {
         homePage.clickViewAllProducts();
@@ -84,12 +92,25 @@ public class Home_CommonSteps {
         Assert.assertTrue("Featured products not visible on home page",
                 homePage.areFeaturedProductsDisplayed());
     }
-
+    
+// Scenario: 5. Verify Featured Products section and navigation to Product Details
     @When("the user clicks on the first featured product")
     public void clickFirstFeaturedProduct() {
         homePage.clickFirstFeaturedProduct();
     }
+    
+    @Then("all featured product images should load properly")
+    public void verifyFeaturedProductImagesLoaded() {
+        Assert.assertTrue("One or more featured product images failed to load (naturalWidth = 0)",
+                homePage.areAllFeaturedProductImagesLoaded());
+    }
+    @When("the user clicks the secondary View All Products button")
+    public void clickSecondaryViewAllProducts() {
+        homePage.clickSecondaryViewAllProducts();
+    }
 
+    
+//Scenario: 6. Verify Blog preview section on Home Page opens full post
     @Then("blog previews should be displayed on the home page")
     public void verifyHomeBlogPreviews() {
         Assert.assertTrue("Blog previews not visible on home page",
@@ -106,7 +127,7 @@ public class Home_CommonSteps {
         Assert.assertTrue("Promotional coupon banner not displayed",
                 homePage.isCouponPromoDisplayed());
     }
-
+//Scenario: 7. Verify Footer copyright, promo banner, and Newsletter section
     @Then("the footer copyright section should be displayed")
     public void verifyFooterCopyright() {
         Assert.assertTrue("Footer copyright section not displayed",
@@ -130,8 +151,10 @@ public class Home_CommonSteps {
                 commonPage.isNewsletterEmailInvalid());
     }
     
-    ///////////////////////////////////////////////////////////////////////
 
+    
+
+    ////////////////////////////////////////////////
     @Given("the user navigates directly to path {string}")
     public void navigateDirectlyToPath(String path) {
         Hooks.driver.get("https://ginandjuice.shop" + path);
@@ -148,5 +171,10 @@ public class Home_CommonSteps {
     public void navigateBackInBrowser() {
         Hooks.driver.navigate().back();
     }
+    @When("the user navigates forward in the browser")
+    public void navigateForwardInBrowser() {
+        commonPage.navigateForward();
+    }
+
 
 }

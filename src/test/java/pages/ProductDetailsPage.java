@@ -37,6 +37,25 @@ public class ProductDetailsPage extends BasePage {
                 && isDisplayed(quantityDropdown)
                 && isDisplayed(addToCartButton);
     }
+    public boolean isProductImageLoaded() {
+        org.openqa.selenium.WebElement img = wait.until(
+                org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(productImage));
+        Long naturalWidth = (Long) ((org.openqa.selenium.JavascriptExecutor) driver)
+                .executeScript("return arguments[0].naturalWidth;", img);
+        return naturalWidth != null && naturalWidth > 0;
+    }
+
+    public String selectMaxAvailableQuantity() {
+        org.openqa.selenium.WebElement dropdown = wait.until(
+                org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(quantityDropdown));
+        Select select = new Select(dropdown);
+        int lastIndex = select.getOptions().size() - 1;
+        select.selectByIndex(lastIndex);
+        String maxQty = select.getFirstSelectedOption().getText().trim();
+        System.out.println("Selected maximum available quantity: " + maxQty);
+        return maxQty;
+    }
+
 
     public boolean areStockCheckControlsDisplayed() {
         scrollToElement(storeSelectDropdown);
